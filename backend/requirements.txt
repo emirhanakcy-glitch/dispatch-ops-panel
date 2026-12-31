@@ -1,0 +1,14 @@
+# Çalışma zamanı bağımlılıkları. Alt sınırlar Python 3.13 için hazır (wheel) sürümlere göre seçildi.
+fastapi>=0.115
+uvicorn>=0.32
+sqlalchemy>=2.0.36
+pydantic>=2.9
+pydantic-settings>=2.6
+anthropic>=0.40
+pillow>=11.0
+pillow-heif>=0.20
+openpyxl>=3.1.5
+aiosmtplib>=3.0
+httpx>=0.27
+python-multipart>=0.0.12
+tzdata>=2024.2

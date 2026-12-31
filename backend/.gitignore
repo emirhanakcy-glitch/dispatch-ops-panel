@@ -1,0 +1,19 @@
+# Backend'e özgü (kök .gitignore ile aynı kuralları tek başına klonlananlar için tekrarlar)
+.env
+.env.*
+!.env.example
+data/
+uploads/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.xlsx
+*.xlsx.tmp
+*.jpg
+*.jpeg
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/

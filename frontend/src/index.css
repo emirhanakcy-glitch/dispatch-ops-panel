@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Asfalt, beton, çakar lambası sarısı ve yol levhası mavisi. Bol kontrast: güneş altında okunur. */
+@theme {
+  --color-concrete: #e3e5e8;
+  --color-surface: #f7f8f9;
+  --color-ink: #17191c;
+  --color-ink-soft: #4b5159;
+  --color-line: #bfc4ca;
+  --color-beacon: #ffab00;
+  --color-beacon-deep: #b87800;
+  --color-warn-soft: #ffe9b0;
+  --color-sign: #0b4ea2;
+  --color-go: #14783a;
+  --color-go-soft: #d6eedd;
+  --color-stop: #c0301d;
+  --color-stop-soft: #f8dad5;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-plate: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  /* Yatay taşma güvenlik ağı: 'clip' kaydırma kabı oluşturmaz, sticky başlık etkilenmez */
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--color-concrete);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+}
+/* iOS: 16px altındaki alanlara odaklanınca sayfa yakınlaşır */
+input, textarea, select { font-size: 16px; }
+button, a { touch-action: manipulation; }
+
+/* Tek "dikkat" motifi: uyarı şeridi (eksik gereksinimler) */
+.hazard-edge {
+  background-image: repeating-linear-gradient(-45deg, var(--color-ink) 0 7px, var(--color-beacon) 7px 14px);
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(28px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes beacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+.animate-sheet { animation: sheet-in .22s ease-out; }
+.animate-fade { animation: fade-in .18s ease-out; }
+.animate-beacon { animation: beacon 1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

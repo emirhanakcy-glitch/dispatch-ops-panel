@@ -1,0 +1,49 @@
+# --- Gizli bilgiler (gerçek .env asla commit edilmez; sadece .env.example) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Çalışma verisi: veritabanı, yüklenen fotoğraflar, üretilmiş Excel ---
+data/
+uploads/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.xlsx
+*.xlsm
+*.xls
+*.xlsx.tmp
+*.jpg
+*.jpeg
+*.heic
+*.heif
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Node / Vite ---
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+npm-debug.log*
+
+# --- Editör / işletim sistemi ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
